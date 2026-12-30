@@ -51,6 +51,7 @@
         const showWarning = createWarningRenderer();
         const wiredCartButtons = new WeakSet();
         const warnedContainers = new WeakSet();
+        let appliedBodyClasses = new Set();
 
         function findParentContainer(source, rule) {
             if (typeof rule === 'string') {
@@ -80,11 +81,26 @@
         }
 
         function scanProducts() {
-            for (const rule of retailer.rules) {
-                if (rule.pageSelector && !rule.pageSelector(document)) {
-                    continue;
+            const matchingRules = retailer.rules.filter(rule =>
+                !rule.pageSelector || rule.pageSelector(document)
+            );
+            const bodyClasses = new Set();
+            for (const rule of matchingRules) {
+                if (rule.bodyClass) {
+                    bodyClasses.add(rule.bodyClass);
                 }
+            }
+            for (const className of appliedBodyClasses) {
+                if (!bodyClasses.has(className)) {
+                    document.body.classList.remove(className);
+                }
+            }
+            for (const className of bodyClasses) {
+                document.body.classList.add(className);
+            }
+            appliedBodyClasses = bodyClasses;
 
+            for (const rule of matchingRules) {
                 for (const source of document.querySelectorAll(rule.brandSources.join(', '))) {
                     if (source.classList.contains(scannedClass)) {
                         continue;

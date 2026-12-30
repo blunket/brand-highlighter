@@ -3,6 +3,7 @@ const walmartRetailer = {
     rules: [
         {
             label: 'Product page',
+            bodyClass: 'ext-brand-highlighter-walmart-product-page',
             pageSelector: (document) => {
                 const pageContextTag = document.querySelector('meta[name="pageContext"][content="itemPage"]');
                 return pageContextTag !== null;
@@ -18,6 +19,7 @@ const walmartRetailer = {
         },
         {
             label: 'Product listings',
+            bodyClass: 'ext-brand-highlighter-walmart-search-results',
             pageSelector: (document) => {
                 const pageContextTag = document.querySelector('meta[name="pageContext"][content="searchResults"]');
                 return pageContextTag !== null;
