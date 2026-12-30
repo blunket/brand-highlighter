@@ -14,8 +14,8 @@ This project was started in 2024 when the code had zero AI assistance and in fac
 
 ## How to install this extension
 
-Currently this extension does not have an official package, so you will need to install it in developer mode, unpacked.
+This extension is intended to target Chromium browsers, but it should also work in Gecko-based browsers without issues. However, currently this extension does not have an official package, so you will need to install it in developer mode, unpacked. In Firefox (Gecko-based), it appears that unpacked add-ons are only temporary; this should be fixed when I can fully release this project.
 
-Clone this repository or download its code. Then load the extension in your browser by navigating to the root folder of this project. Check your browser's documentation for how to do this. This extension currently supports Chromium browsers.
+Clone this repository or download its code. Then load the extension in your browser by navigating to the root folder of this project. Check your browser's documentation for how to do this.
 
 If you make updates to the code, reload the extension to see them.
