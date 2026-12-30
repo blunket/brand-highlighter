@@ -14,22 +14,35 @@
     display: inline-block;
     margin-right: 6px;
 }
-.ext-brand-highlighter-flagged [data-automation-id="product-title"],
-.ext-brand-highlighter-flagged .lh-title,
-.ext-brand-highlighter-flagged .ext-brand-highlighter-flagged {
-    background-color: #ffbbbb;
+
+.ext-brand-highlighter-walmart-search-results {
+    .ext-brand-highlighter-flagged-container {
+        [data-automation-id="product-title"] {
+            background-color: #ffbbbb;
+        }
+
+        .ext-brand-highlighter-flagged-cart-button {
+            &:hover {
+                background: #ff9900;
+                /* change plus sign to warning symbol */
+                i.ld.ld-Plus::before {
+                    content: "\f241";
+                }
+            }
+        }
+    }
 }
 
-/* walmart button hover */
-.ext-brand-highlighter-flagged {
-    button[data-testid="quantity-in-cart"],
-    button.ld_k:hover,
-    button[data-testid="quantity-stepper-inc-button"]:hover {
-        background: #ff9900;
+.ext-brand-highlighter-walmart-product-page {
+    .ext-brand-highlighter-flagged-container {
+        h1#main-title {
+            background-color: #ffbbbb;
+        }
 
-        /* change plus sign to warning symbol */
-        i.ld.ld-Plus::before {
-            content: "\f241";
+        .ext-brand-highlighter-flagged-cart-button {
+            &:hover {
+                background: #ff9900;
+            }
         }
     }
 }
