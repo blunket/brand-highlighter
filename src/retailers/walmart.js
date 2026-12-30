@@ -1,26 +1,34 @@
 const walmartRetailer = {
-    domain: 'walmart.com',
-    titleSelector: '.main-content section a[link-identifier] span, [data-dca-ctx="productTitle"] h1',
-    getProduct(title) {
-        if (title.closest('[data-dca-ctx="productTitle"]')) {
-            let container = title.parentElement;
-            const main = title.closest('main');
-            while (container && container !== main && !container.querySelector('.buy-box-container')) {
-                container = container.parentElement;
-            }
-            if (!container || container === main) {
-                return {};
-            }
-            return {
-                card: container,
-                cartButton: container.querySelector('.buy-box-container button[data-automation-id="atc"]'),
-            };
-        }
-
-        const card = title.parentElement?.parentElement;
-        return {
-            card,
-            cartButton: card?.querySelector('button[data-automation-id="add-to-cart"]'),
-        };
-    },
+    domains: ['walmart.com'],
+    rules: [
+        {
+            label: 'Product page',
+            pageSelector: (document) => {
+                const pageContextTag = document.querySelector('meta[name="pageContext"][content="itemPage"]');
+                return pageContextTag !== null;
+            },
+            brandSources: [
+                '[data-dca-ctx="brandLink"] a',
+                '[data-dca-ctx="productTitle"] h1',
+            ],
+            parentContainers: [
+                { closestContaining: '.buy-box-container', boundary: 'main' },
+            ],
+            cartButton: '.buy-box-container button[data-automation-id="atc"]',
+        },
+        {
+            label: 'Product listings',
+            pageSelector: (document) => {
+                const pageContextTag = document.querySelector('meta[name="pageContext"][content="searchResults"]');
+                return pageContextTag !== null;
+            },
+            brandSources: [
+                '.main-content section a[link-identifier] span'
+            ],
+            parentContainers: [
+                { parentLevels: 2 }
+            ],
+            cartButton: 'button[data-automation-id="add-to-cart"]',
+        },
+    ],
 };

@@ -5,8 +5,14 @@
 
     const hostname = window.location.hostname;
     const retailers = [walmartRetailer, amazonRetailer];
-    const retailer = retailers.find(({ domain }) =>
-        hostname === domain || hostname.endsWith('.' + domain)
+    const retailer = retailers.find(({ domains }) =>
+        domains.some(domain => {
+            const pattern = domain.replace(/^\*\./, '')
+                .split('*')
+                .map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+                .join('.*');
+            return new RegExp('(?:^|\\.)' + pattern + '$', 'i').test(hostname);
+        })
     );
 
     if (!retailer) {
@@ -44,36 +50,83 @@
         const findBrand = createBrandMatcher(await response.json());
         const showWarning = createWarningRenderer();
         const wiredCartButtons = new WeakSet();
+        const warnedContainers = new WeakSet();
+
+        function findParentContainer(source, rule) {
+            if (typeof rule === 'string') {
+                return source.closest(rule);
+            }
+
+            if (rule.parentLevels) {
+                let container = source;
+                for (let level = 0; level < rule.parentLevels; level++) {
+                    container = container?.parentElement;
+                }
+                return container;
+            }
+
+            const boundary = source.closest(rule.boundary);
+            if (!boundary) {
+                return null;
+            }
+            let container = source.parentElement;
+            while (container && container !== boundary) {
+                if (container.querySelector(rule.closestContaining)) {
+                    return container;
+                }
+                container = container.parentElement;
+            }
+            return null;
+        }
 
         function scanProducts() {
-            for (const title of document.querySelectorAll(retailer.titleSelector)) {
-                if (title.classList.contains(scannedClass)) {
+            for (const rule of retailer.rules) {
+                if (rule.pageSelector && !rule.pageSelector(document)) {
                     continue;
                 }
 
-                const text = title.innerText.trim();
-                if (!text) {
-                    continue;
-                }
+                for (const source of document.querySelectorAll(rule.brandSources.join(', '))) {
+                    if (source.classList.contains(scannedClass)) {
+                        continue;
+                    }
 
-                const brand = findBrand(text);
-                title.classList.add(scannedClass, brand ? flaggedClass : safeClass);
-                if (!brand) {
-                    continue;
-                }
+                    const text = source.innerText.trim();
+                    if (!text) {
+                        continue;
+                    }
 
-                const { card, cartButton, warnOnMatch } = retailer.getProduct(title);
-                card?.classList.add(flaggedClass);
+                    const brand = findBrand(text);
+                    if (!brand) {
+                        source.classList.add(scannedClass, safeClass);
+                        continue;
+                    }
 
-                if (warnOnMatch) {
-                    showWarning('Product matches a flagged brand name', brand);
-                }
+                    const containers = rule.parentContainers
+                        .map(parent => findParentContainer(source, parent))
+                        .filter(Boolean);
+                    if (containers.length !== rule.parentContainers.length) {
+                        continue;
+                    }
 
-                if (cartButton && !wiredCartButtons.has(cartButton)) {
-                    wiredCartButtons.add(cartButton);
-                    cartButton.addEventListener('click', () => {
-                        showWarning('Product added to cart matches a flagged brand name', brand);
-                    });
+                    source.classList.add(flaggedClass);
+                    containers.forEach(container => container.classList.add(flaggedClass));
+                    const card = containers[0];
+                    const cartButton = rule.cartButton && card.querySelector(rule.cartButton);
+                    if (!rule.cartButton || cartButton) {
+                        source.classList.add(scannedClass);
+                    }
+
+                    if (rule.warnOnMatch && document.querySelector(rule.warnOnMatch) && !warnedContainers.has(card)) {
+                        warnedContainers.add(card);
+                        showWarning('Product matches a flagged brand name', brand);
+                    }
+
+                    if (cartButton && !wiredCartButtons.has(cartButton)) {
+                        wiredCartButtons.add(cartButton);
+                        cartButton.addEventListener('click', () => {
+                            showWarning('Product added to cart matches a flagged brand name', brand);
+                        });
+                    }
                 }
             }
         }
