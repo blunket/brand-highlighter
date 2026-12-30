@@ -4,7 +4,7 @@
     bottom: 10px;
     right: 10px;
     width: 500px;
-    background-color: #ffcc00;
+    background-color: #ff9900;
     padding: 10px;
     z-index: 10000;
     border-radius: 3px;
@@ -17,5 +17,19 @@
 .ext-brand-highlighter-flagged [data-automation-id="product-title"],
 .ext-brand-highlighter-flagged .lh-title,
 .ext-brand-highlighter-flagged .ext-brand-highlighter-flagged {
-    background-color: #ffe0e0;
+    background-color: #ffbbbb;
+}
+
+/* walmart button hover */
+.ext-brand-highlighter-flagged {
+    button[data-testid="quantity-in-cart"],
+    button.ld_k:hover,
+    button[data-testid="quantity-stepper-inc-button"]:hover {
+        background: #ff9900;
+
+        /* change plus sign to warning symbol */
+        i.ld.ld-Plus::before {
+            content: "\f241";
+        }
+    }
 }
