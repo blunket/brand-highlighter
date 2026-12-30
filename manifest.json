@@ -9,14 +9,19 @@
     "web_accessible_resources": [
         {
             "matches": [ "https://*.walmart.com/*", "https://*.amazon.com/*" ],
-            "resources": [ "brands.json" ]
+            "resources": [ "data/brands.json" ]
         }
     ],
     "content_scripts": [
         {
             "matches": [ "https://*.walmart.com/*", "https://*.amazon.com/*" ],
-            "js": [ "brand-highlighter.js" ],
-            "css": [ "brand-highlighter.css" ]
+            "js": [
+                "src/brand-matcher.js",
+                "src/retailers/walmart.js",
+                "src/retailers/amazon.js",
+                "src/brand-highlighter.js"
+            ],
+            "css": [ "src/brand-highlighter.css" ]
         }
     ]
 }
