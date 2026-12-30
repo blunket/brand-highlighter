@@ -12,6 +12,10 @@ Please keep this disclosure in mind when considering whether to use this tool. I
 
 This project was started in 2024 when the code had zero AI assistance and in fact I had not used any AI tooling whatsoever. Unfortunately a few days after starting this project, "life happened" and I abandoned it to refocus. This was also a bit more than I was willing to take on at the time. But it seemed to catch a lot of interest and I believe in the idea. I have decided to resume work on this project with help of AI because this idea has potential. I do not generally use AI tools except for my work and I have not committed a single unreviewed character of code.
 
-## How to install this extension (dev mode)
+## How to install this extension
 
-Instructions coming soon!
+Currently this extension does not have an official package, so you will need to install it in developer mode, unpacked.
+
+Clone this repository or download its code. Then load the extension in your browser by navigating to the root folder of this project. Check your browser's documentation for how to do this. This extension currently supports Chromium browsers.
+
+If you make updates to the code, reload the extension to see them.
