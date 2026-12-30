@@ -6,7 +6,7 @@ In the future, I plan to add settings so the user will be able to manage the bra
 
 ## AI usage disclosure
 
-TLDR: Project was started without AI, abandoned, and now uses it. I'm reviewing everything.
+TLDR: Project was started without AI, abandoned, and now uses it partially. I'm still writing code manually, and reviewing everything that's from AI.
 
 Please keep this disclosure in mind when considering whether to use this tool. I wrote it for the benefit of those for whom AI-assisted development is a dealbreaker.
 
