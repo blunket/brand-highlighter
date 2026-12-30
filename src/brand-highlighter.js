@@ -1,6 +1,8 @@
 (() => {
     const scannedClass = 'ext-brand-highlighter-scanned';
     const flaggedClass = 'ext-brand-highlighter-flagged';
+    const flaggedContainerClass = 'ext-brand-highlighter-flagged-container';
+    const flaggedCartButtonClass = 'ext-brand-highlighter-flagged-cart-button';
     const safeClass = 'ext-brand-highlighter-safe';
 
     const hostname = window.location.hostname;
@@ -125,14 +127,21 @@
                     }
 
                     source.classList.add(flaggedClass);
-                    containers.forEach(container => container.classList.add(flaggedClass));
+                    containers.forEach(container => container.classList.add(flaggedContainerClass));
                     const card = containers[0];
                     const cartButton = rule.cartButton && card.querySelector(rule.cartButton);
-                    if (!rule.cartButton || cartButton) {
+                    const pageCartButton = rule.warnOnMatch && document.querySelector(rule.warnOnMatch);
+                    if (cartButton) {
+                        cartButton.classList.add(flaggedCartButtonClass);
+                    }
+                    if (pageCartButton) {
+                        pageCartButton.classList.add(flaggedCartButtonClass);
+                    }
+                    if ((!rule.cartButton || cartButton) && (!rule.warnOnMatch || pageCartButton)) {
                         source.classList.add(scannedClass);
                     }
 
-                    if (rule.warnOnMatch && document.querySelector(rule.warnOnMatch) && !warnedContainers.has(card)) {
+                    if (pageCartButton && !warnedContainers.has(card)) {
                         warnedContainers.add(card);
                         showWarning('Product matches a flagged brand name', brand);
                     }
